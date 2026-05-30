@@ -1,0 +1,430 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;600&display=swap');
+:root{
+  --bg0:#0f0a1e;--bg1:#160f2a;--bg2:#1c1535;--bg3:#231a40;
+  --text:#f0eeff;--muted:#8b82b0;
+  --pink:#ff4fa3;--pink2:#ff85c2;--pkbg:rgba(255,79,163,0.12);
+  --cyan:#00d4ff;--cyan2:#7ee8ff;--cybg:rgba(0,212,255,0.1);
+  --lime:#7fff4f;--lime2:#b8ff85;--libg:rgba(127,255,79,0.1);
+  --amber:#ffb930;--amber2:#ffd980;--ambg:rgba(255,185,48,0.1);
+  --violet:#9d4fff;--violet2:#c285ff;--vibg:rgba(157,79,255,0.12);
+  --orange:#ff6b2b;--orange2:#ff9a6b;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.11);
+  --disp:'Syne',sans-serif;--sans:'DM Sans',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+#root-app{background:var(--bg0);color:var(--text);font-family:var(--sans);font-size:14px;height:100%;min-height:500px;position:relative;overflow:hidden;border-radius:12px}
+/* ORB BG */
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:of 9s ease-in-out infinite}
+.o1{width:280px;height:280px;background:radial-gradient(circle,rgba(255,79,163,0.18),transparent 70%);top:-80px;right:-60px}
+.o2{width:220px;height:220px;background:radial-gradient(circle,rgba(0,212,255,0.14),transparent 70%);bottom:80px;left:-70px;animation-delay:-4s}
+.o3{width:180px;height:180px;background:radial-gradient(circle,rgba(157,79,255,0.13),transparent 70%);top:40%;right:10%;animation-delay:-7s}
+@keyframes of{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-25px) scale(1.07)}}
+/* SHELL */
+#shell{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;max-width:420px;margin:0 auto}
+#scr{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:72px}
+#scr::-webkit-scrollbar{display:none}
+/* BOTTOM NAV */
+#nav{flex-shrink:0;background:rgba(15,10,30,0.95);backdrop-filter:blur(24px);border-top:1px solid var(--border2);display:flex;justify-content:space-around;padding:6px 0 8px;min-height:58px}
+.nb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;border:none;background:none;color:var(--muted);font-family:var(--sans);font-size:9px;font-weight:500;cursor:pointer;transition:color .2s;min-width:50px;flex:1;text-transform:uppercase;letter-spacing:.04em}
+.nbi{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;margin-bottom:1px;transition:all .22s}
+.nb.on{color:var(--pink2)}.nb.on .nbi{background:var(--pkbg);box-shadow:0 0 14px rgba(255,79,163,0.3);transform:scale(1.12)}
+.nb[data-p=plan].on{color:var(--cyan2)}.nb[data-p=plan].on .nbi{background:var(--cybg);box-shadow:0 0 14px rgba(0,212,255,0.3)}
+.nb[data-p=learn].on{color:var(--violet2)}.nb[data-p=learn].on .nbi{background:var(--vibg);box-shadow:0 0 14px rgba(157,79,255,0.3)}
+.nb[data-p=career].on{color:var(--lime2)}.nb[data-p=career].on .nbi{background:var(--libg);box-shadow:0 0 14px rgba(127,255,79,0.3)}
+.nb[data-p=daily].on{color:var(--amber2)}.nb[data-p=daily].on .nbi{background:var(--ambg);box-shadow:0 0 14px rgba(255,185,48,0.3)}
+/* PAGE */
+.pg{animation:pi .28s cubic-bezier(.16,1,.3,1)}
+@keyframes pi{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+/* BACK BAR */
+.bbar{display:flex;align-items:center;gap:10px;padding:14px 16px 6px;position:sticky;top:0;background:rgba(15,10,30,0.9);backdrop-filter:blur(20px);z-index:5}
+.bbtn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px 6px 9px;border-radius:25px;border:1px solid var(--border2);background:var(--bg2);font-family:var(--sans);font-size:12px;color:var(--text);cursor:pointer;transition:all .18s;flex-shrink:0}
+.bbtn:active{transform:scale(0.95)}
+.btitle{font-family:var(--disp);font-size:17px;font-weight:700}
+/* HERO */
+.hero{padding:22px 16px 0;background:linear-gradient(155deg,rgba(255,79,163,0.1) 0%,transparent 50%)}
+.hbadge{display:inline-flex;align-items:center;gap:5px;background:var(--pkbg);border:1px solid rgba(255,79,163,0.22);border-radius:20px;padding:3px 10px;font-size:10px;color:var(--pink2);font-weight:500;margin-bottom:12px;letter-spacing:.04em}
+.hdot{width:5px;height:5px;border-radius:50%;background:var(--pink);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.hname{font-family:var(--disp);font-size:26px;font-weight:800;line-height:1.15;margin-bottom:5px}
+.hgrad{background:linear-gradient(130deg,var(--pink),var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hsub{font-size:12px;color:var(--muted);margin-bottom:18px}
+/* RING ROW */
+.rrow{display:flex;align-items:center;gap:14px;margin:0 16px 14px;background:linear-gradient(135deg,rgba(255,79,163,0.06),rgba(0,212,255,0.03));border:1px solid rgba(255,79,163,0.14);border-radius:16px;padding:14px 16px}
+.rwrap{position:relative;width:66px;height:66px;flex-shrink:0}
+.rwrap svg{position:absolute;inset:0}
+.rnum{font-family:var(--mono);font-size:16px;font-weight:600;color:var(--amber2)}
+.rlbl{font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.rinfo h3{font-family:var(--disp);font-size:14px;font-weight:700;margin-bottom:2px}
+.rinfo p{font-size:11px;color:var(--muted)}
+/* STAT PILLS */
+.spills{display:flex;gap:7px;margin:0 16px 14px;overflow-x:auto;padding-bottom:2px}
+.spills::-webkit-scrollbar{display:none}
+.sp{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 14px;border-radius:12px;border:1px solid}
+.sp .sv{font-family:var(--mono);font-size:20px;font-weight:600}
+.sp .sl{font-size:9px;text-transform:uppercase;letter-spacing:.05em;font-weight:500}
+.sp.pk{background:var(--pkbg);border-color:rgba(255,79,163,0.2);color:var(--pink2)}
+.sp.cy{background:var(--cybg);border-color:rgba(0,212,255,0.2);color:var(--cyan2)}
+.sp.li{background:var(--libg);border-color:rgba(127,255,79,0.2);color:var(--lime2)}
+.sp.am{background:var(--ambg);border-color:rgba(255,185,48,0.2);color:var(--amber2)}
+/* TOC */
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 16px 14px}
+.tc{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:14px;cursor:pointer;transition:transform .15s;position:relative;overflow:hidden}
+.tc:active{transform:scale(0.95)}
+.tce{font-size:22px;margin-bottom:7px;display:block}
+.tct{font-family:var(--disp);font-size:12px;font-weight:700;margin-bottom:2px}
+.tcs{font-size:10px;color:var(--muted);line-height:1.3}
+.tcbar{height:3px;border-radius:2px;margin-top:9px;background:rgba(255,255,255,0.05);overflow:hidden}
+.tcf{height:100%;border-radius:2px;transition:width .5s}
+.tcpct{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:3px}
+.tc.pk{border-color:rgba(255,79,163,0.2)}.tc.pk .tcf{background:linear-gradient(90deg,var(--pink),var(--pink2))}
+.tc.cy{border-color:rgba(0,212,255,0.2)}.tc.cy .tcf{background:linear-gradient(90deg,var(--cyan),var(--cyan2))}
+.tc.vi{border-color:rgba(157,79,255,0.2)}.tc.vi .tcf{background:linear-gradient(90deg,var(--violet),var(--violet2))}
+.tc.li{border-color:rgba(127,255,79,0.2)}.tc.li .tcf{background:linear-gradient(90deg,var(--lime),var(--lime2))}
+/* MOTI */
+.moti{margin:0 16px 14px;border-radius:16px;padding:16px;border:1px solid rgba(255,79,163,0.18);background:linear-gradient(135deg,rgba(255,79,163,0.07),rgba(157,79,255,0.05))}
+.moti-e{font-size:24px;margin-bottom:7px}
+.moti-t{font-size:12px;line-height:1.65}.moti-t strong{color:var(--pink2)}
+/* SL */
+.sl{font-family:var(--disp);font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;padding:0 16px;margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.sl::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent)}
+/* CARD */
+.card{margin:0 16px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+/* PROGRESS */
+.pb-w{background:rgba(255,255,255,0.05);border-radius:4px;height:6px;overflow:hidden;margin:6px 0 3px}
+.pb{height:100%;border-radius:4px;transition:width .55s cubic-bezier(.34,1.56,.64,1)}
+.pb-pk{background:linear-gradient(90deg,var(--pink),var(--pink2))}
+.pb-cy{background:linear-gradient(90deg,var(--cyan),var(--cyan2))}
+.pb-vi{background:linear-gradient(90deg,var(--violet),var(--violet2))}
+.pb-li{background:linear-gradient(90deg,var(--lime),var(--lime2))}
+.pb-am{background:linear-gradient(90deg,var(--amber),var(--amber2))}
+.pb-or{background:linear-gradient(90deg,var(--orange),var(--orange2))}
+/* CHECKLIST */
+.cl{list-style:none}
+.cli{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:padding .1s;border-radius:7px}
+.cli:last-child{border-bottom:none}
+.cli:active{background:var(--bg3);padding-left:5px}
+.cb{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px;transition:all .18s}
+.cli.dn .cb-pk{background:linear-gradient(135deg,var(--pink),var(--pink2));border-color:transparent}
+.cli.dn .cb-cy{background:linear-gradient(135deg,var(--cyan),var(--cyan2));border-color:transparent}
+.cli.dn .cb-vi{background:linear-gradient(135deg,var(--violet),var(--violet2));border-color:transparent}
+.cli.dn .cb-li{background:linear-gradient(135deg,var(--lime),var(--lime2));border-color:transparent}
+.cli.dn .cb-am{background:linear-gradient(135deg,var(--amber),var(--amber2));border-color:transparent}
+.cli.dn .cb-or{background:linear-gradient(135deg,var(--orange),var(--orange2));border-color:transparent}
+.cli.dn .cb::after{content:'✓';font-size:11px;color:#fff;font-weight:700}
+.cli.dn .cb-li::after,.cli.dn .cb-cy::after,.cli.dn .cb-am::after{color:#111}
+.cli.dn .clt{color:var(--muted);text-decoration:line-through}
+.clt{font-size:12px;flex:1;line-height:1.45}
+.tag{font-size:9px;padding:2px 6px;border-radius:9px;font-weight:600;flex-shrink:0;margin-top:2px;white-space:nowrap}
+.tpk{background:var(--pkbg);color:var(--pink2)}.tcy{background:var(--cybg);color:var(--cyan2)}
+.tvi{background:var(--vibg);color:var(--violet2)}.tli{background:var(--libg);color:var(--lime2)}
+.tam{background:var(--ambg);color:var(--amber2)}.tgr{background:rgba(255,255,255,0.05);color:var(--muted)}
+.tor{background:rgba(255,107,43,0.1);color:var(--orange2)}
+/* STATS */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 16px 14px}
+.sb{border-radius:12px;padding:13px;border:1px solid}
+.sb.pk{background:var(--pkbg);border-color:rgba(255,79,163,0.2);color:var(--pink2)}
+.sb.cy{background:var(--cybg);border-color:rgba(0,212,255,0.2);color:var(--cyan2)}
+.sb.li{background:var(--libg);border-color:rgba(127,255,79,0.2);color:var(--lime2)}
+.sb.vi{background:var(--vibg);border-color:rgba(157,79,255,0.2);color:var(--violet2)}
+.sb.am{background:var(--ambg);border-color:rgba(255,185,48,0.2);color:var(--amber2)}
+.sb-l{font-size:9px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;opacity:.7}
+.sb-v{font-family:var(--mono);font-size:22px;font-weight:600}
+.sb-s{font-size:10px;opacity:.6;margin-top:2px}
+/* PHASES */
+.phase{margin:0 16px 9px;border-radius:14px;padding:14px 16px;border:1px solid}
+.phase.am{background:linear-gradient(135deg,rgba(255,185,48,.06),var(--bg2));border-color:rgba(255,185,48,.2)}
+.phase.cy{background:linear-gradient(135deg,rgba(0,212,255,.06),var(--bg2));border-color:rgba(0,212,255,.18)}
+.phase.pk{background:linear-gradient(135deg,rgba(255,79,163,.06),var(--bg2));border-color:rgba(255,79,163,.18)}
+.phase.li{background:linear-gradient(135deg,rgba(127,255,79,.06),var(--bg2));border-color:rgba(127,255,79,.18)}
+.phase-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:9px;gap:8px}
+.phase-nm{font-family:var(--disp);font-size:12px;font-weight:700}
+.phase-dt{font-family:var(--mono);font-size:10px;color:var(--muted);flex-shrink:0;margin-top:2px}
+.phase-li{list-style:none;display:flex;flex-direction:column;gap:4px}
+.phase-li li{font-size:11px;color:var(--muted);display:flex;gap:6px;line-height:1.4}
+.phase-li li::before{content:'◆';font-size:8px;flex-shrink:0;margin-top:3px}
+/* SKILL ROWS */
+.sk-rows{display:flex;flex-direction:column;gap:10px;margin:0 16px 14px}
+.sk-row{display:flex;align-items:center;gap:9px}
+.sk-n{font-size:12px;width:108px;flex-shrink:0}
+.sk-b{flex:1}
+.sk-d{font-family:var(--mono);font-size:9px;color:var(--muted);width:44px;text-align:right;flex-shrink:0}
+/* WEEK ACCORDION */
+.wk{margin:0 16px 7px;border-radius:12px;border:1px solid var(--border);overflow:hidden}
+.wk-hd{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;cursor:pointer;gap:8px;transition:background .14s}
+.wk-hd:active{background:var(--bg3)}
+.wk-tt{font-family:var(--disp);font-size:11px;font-weight:700}
+.wk-fs{font-size:10px;color:var(--muted);margin-top:1px}
+.wk-ar{transition:transform .2s;flex-shrink:0}
+.wk-hd.op .wk-ar{transform:rotate(180deg)}
+.wk-bd{display:none;padding:0 14px 11px;border-top:1px solid var(--border);background:var(--bg1)}
+.wk-bd.op{display:block}
+.wk-bd li{font-size:11px;color:var(--muted);padding:4px 0;display:flex;gap:7px;line-height:1.4;list-style:none}
+.wk-bd li::before{content:'→';color:var(--pink2);flex-shrink:0}
+/* PM CARDS */
+.pmc{margin:0 16px 10px;border-radius:14px;padding:14px 16px;border:1px solid;position:relative}
+.pmc.pc1{background:linear-gradient(135deg,rgba(255,79,163,.07),var(--bg2));border-color:rgba(255,79,163,.2)}
+.pmc.pc2{background:linear-gradient(135deg,rgba(157,79,255,.07),var(--bg2));border-color:rgba(157,79,255,.2)}
+.pmc.pc3{background:linear-gradient(135deg,rgba(0,212,255,.07),var(--bg2));border-color:rgba(0,212,255,.2)}
+.pmc.pc4{background:linear-gradient(135deg,rgba(255,185,48,.07),var(--bg2));border-color:rgba(255,185,48,.2)}
+.pmc.pc5{background:linear-gradient(135deg,rgba(127,255,79,.07),var(--bg2));border-color:rgba(127,255,79,.2)}
+.pmc.pc6{background:linear-gradient(135deg,rgba(255,107,43,.07),var(--bg2));border-color:rgba(255,107,43,.2)}
+.pmc.dn{opacity:.45}
+.pm-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:7px;margin-bottom:4px}
+.pm-tt{font-family:var(--disp);font-size:12px;font-weight:700;line-height:1.3}
+.pm-mt{display:flex;gap:4px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.pm-de{font-size:11px;color:var(--muted);margin-bottom:9px;line-height:1.5}
+.pm-pr{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.pm-pc{font-family:var(--mono);font-size:11px;color:var(--muted);min-width:30px;text-align:right}
+.pm-to{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:10px}
+.pm-bn{display:flex;gap:7px;flex-wrap:wrap}
+.badge{display:inline-flex;font-size:9px;padding:2px 7px;border-radius:9px;font-weight:600}
+/* INPUTS */
+input[type=text],select{width:100%;background:var(--bg3);border:1px solid var(--border2);color:var(--text);border-radius:9px;padding:10px 12px;font-family:var(--sans);font-size:12px;outline:none;-webkit-appearance:none}
+input[type=text]:focus,select:focus{border-color:var(--pink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:rgba(255,255,255,0.07);border-radius:2px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:linear-gradient(135deg,var(--pink),var(--violet));border-radius:50%;cursor:pointer;box-shadow:0 0 10px rgba(255,79,163,0.4)}
+/* BUTTONS */
+.btn-g{width:100%;background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;border:none;border-radius:11px;padding:12px;font-family:var(--disp);font-size:13px;font-weight:700;cursor:pointer;letter-spacing:.04em;box-shadow:0 6px 20px rgba(255,79,163,0.25);transition:all .18s}
+.btn-g:active{transform:scale(0.97)}
+.lbtn{display:inline-flex;align-items:center;gap:4px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;padding:7px 11px;font-size:11px;color:var(--text);text-decoration:none;font-weight:500;cursor:pointer;font-family:var(--sans);transition:all .15s}
+.lbtn:active{transform:scale(0.95)}
+.lbtn.pk{background:var(--pkbg);border-color:rgba(255,79,163,0.3);color:var(--pink2)}
+.lbtn.cy{background:var(--cybg);border-color:rgba(0,212,255,0.3);color:var(--cyan2)}
+.lbtn.li{background:var(--libg);border-color:rgba(127,255,79,0.3);color:var(--lime2)}
+.lbtn.am{background:var(--ambg);border-color:rgba(255,185,48,0.3);color:var(--amber2)}
+/* APP TRACKER */
+.aform{display:flex;flex-direction:column;gap:7px;margin:0 16px 10px}
+.ali{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border)}
+.ali:last-child{border-bottom:none}
+.adot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.ainf{flex:1;min-width:0}
+.aco{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ar{font-size:10px;color:var(--muted)}
+.asel{background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:4px 6px;font-size:10px;font-family:var(--sans);outline:none;width:auto}
+.adel{background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;padding:0 3px;line-height:1}
+/* COMPANY ROWS */
+.crow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);gap:8px}
+.crow:last-child{border-bottom:none}
+.cn{font-size:12px;font-weight:500}
+.cr{font-size:10px;color:var(--muted);margin-top:1px}
+.crt{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+/* SCHEDULE */
+.sr{display:grid;grid-template-columns:56px 1fr;gap:0 9px;margin-bottom:3px}
+.st{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:right;padding-top:10px;line-height:1.2}
+.ss{border-left:2px solid var(--border);padding:8px 0 8px 12px;position:relative}
+.ss::before{content:'';position:absolute;left:-5px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--bg0);border:2px solid var(--border)}
+.ss.pk{border-left-color:var(--pink)}.ss.pk::before{background:var(--pink);border-color:var(--pink);box-shadow:0 0 8px rgba(255,79,163,0.5)}
+.ss.li{border-left-color:var(--lime)}.ss.li::before{background:var(--lime);border-color:var(--lime);box-shadow:0 0 8px rgba(127,255,79,0.5)}
+.ss.vi{border-left-color:var(--violet)}.ss.vi::before{background:var(--violet);border-color:var(--violet);box-shadow:0 0 8px rgba(157,79,255,0.5)}
+.ss.cy{border-left-color:var(--cyan)}.ss.cy::before{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 8px rgba(0,212,255,0.5)}
+.ss.am{border-left-color:var(--amber)}.ss.am::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 8px rgba(255,185,48,0.5)}
+.stt{font-family:var(--disp);font-size:12px;font-weight:700;margin-bottom:2px}
+.stsb{font-size:11px;color:var(--muted);line-height:1.4}
+/* JOB LINKS */
+.jlr{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--border)}
+.jlr:last-child{border-bottom:none}
+.jln{font-size:12px;font-weight:500}
+.jlt{font-size:10px;color:var(--muted)}
+.gap{height:16px}
+/* TOAST */
+#toast{position:absolute;top:12px;right:12px;background:rgba(127,255,79,0.15);border:1px solid rgba(127,255,79,0.3);border-radius:20px;padding:3px 10px;font-size:10px;color:var(--lime2);font-weight:500;z-index:99;opacity:0;transition:opacity .3s;pointer-events:none;display:flex;align-items:center;gap:4px}
+</style>
+
+<div id="root-app">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div id="toast">✓ Saved</div>
+  <div id="shell">
+    <div id="scr"></div>
+    <nav id="nav">
+      <button class="nb on" id="nb-home" data-p="home" onclick="go('home')"><div class="nbi">🏠</div>Home</button>
+      <button class="nb" id="nb-plan" data-p="plan" onclick="go('plan')"><div class="nbi">🗺</div>Plan</button>
+      <button class="nb" id="nb-learn" data-p="learn" onclick="go('learn')"><div class="nbi">📚</div>Learn</button>
+      <button class="nb" id="nb-career" data-p="career" onclick="go('career')"><div class="nbi">💼</div>Career</button>
+      <button class="nb" id="nb-daily" data-p="daily" onclick="go('daily')"><div class="nbi">📅</div>Daily</button>
+    </nav>
+  </div>
+</div>
+
+<script>
+/* STORAGE */
+const S={g(k){try{return JSON.parse(localStorage.getItem('sp_'+k))}catch{return null}},s(k,v){try{localStorage.setItem('sp_'+k,JSON.stringify(v))}catch{}},d(k,v){if(S.g(k)===null)S.s(k,v);return S.g(k)}};
+const TODAY=new Date().toISOString().slice(0,10);
+const ST={pmProg:S.d('pmProg',{pm1:73,pm2:0,pm3:0,pm4:0,pm5:0,pm6:0}),pmDone:S.d('pmDone',{pm1:false,pm2:false,pm3:false,pm4:false,pm5:false,pm6:false}),ga4:S.d('ga4',{}),excel:S.d('excel',{}),resume:S.d('resume',{}),chk:S.d('chk',{}),apps:S.d('apps',[]),streak:S.d('streak',0),lastOpen:S.d('lastOpen',''),openDays:S.d('openDays',[]),startDate:S.d('startDate',TODAY)};
+(function(){if(!ST.openDays.includes(TODAY)){ST.openDays.push(TODAY);const y=new Date();y.setDate(y.getDate()-1);const ys=y.toISOString().slice(0,10);ST.streak=ST.lastOpen===ys?(ST.streak||0)+1:1;ST.lastOpen=TODAY;saveAll();}})();
+function saveAll(){Object.keys(ST).forEach(k=>S.s(k,ST[k]));const t=document.getElementById('toast');if(t){t.style.opacity='1';clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.opacity='0',1400);}}
+/* DATA */
+const PM=[{id:'pm1',cc:'pc1',title:'Course 1 — Foundations of PM',hrs:13,dl:'May 22',cb:'cb-pk',pb:'pb-pk',topics:['PM lifecycle & roles','Waterfall vs Agile','Org structure','Final quiz'],desc:'Finish tonight — 27% remaining. Use Apex Hospitals as your mental case study.'},
+{id:'pm2',cc:'pc2',title:'Course 2 — Project Initiation',hrs:18,dl:'Jun 4',cb:'cb-vi',pb:'pb-vi',topics:['Goals & deliverables','OKR frameworks','Stakeholder analysis','RACI charts','Project charter'],desc:'Build your Apex Hospitals charter as the assignment — real examples score better.'},
+{id:'pm3',cc:'pc3',title:'Course 3 — Project Planning',hrs:17,dl:'Jun 18',cb:'cb-cy',pb:'pb-cy',topics:['Work Breakdown Structure','Milestones','Budgeting','Risk registers','Comms plans'],desc:'Most useful for BD & supply chain roles. Complete before July 4.'},
+{id:'pm4',cc:'pc4',title:'Course 4 — Project Execution',hrs:21,dl:'Jul 20',cb:'cb-am',pb:'pb-am',topics:['Tracking progress','Quality management','Data storytelling','Team dynamics','Closing docs'],desc:'Start after July 4 — your Phase 2 full sprint begins.'},
+{id:'pm5',cc:'pc5',title:'Course 5 — Agile & Scrum',hrs:24,dl:'Aug 3',cb:'cb-li',pb:'pb-li',topics:['Agile vs Waterfall','Scrum sprints & backlogs','Product Owner roles','Agile in healthtech'],desc:'HealthTech and consulting firms use Agile daily — emphasise in every interview.'},
+{id:'pm6',cc:'pc6',title:'Course 6 — Capstone Project',hrs:18,dl:'Aug 10',cb:'cb-or',pb:'pb-or',topics:['Full project: initiation to close','Apply all 5 course skills','Peer-reviewed','Certificate awarded'],desc:'Use Sarthie or Apex Agra as your capstone — both are real and impressive.'}];
+const GA4=[{id:'g1',label:'GA4 interface, accounts & property setup',tag:'Study',cb:'cb-cy',tc:'tcy'},{id:'g2',label:'Events, conversions, dimensions & metrics',tag:'Study',cb:'cb-cy',tc:'tcy'},{id:'g3',label:'Acquisition, engagement & retention reports',tag:'Study',cb:'cb-cy',tc:'tcy'},{id:'g4',label:'Audience insights & user properties',tag:'Study',cb:'cb-cy',tc:'tcy'},{id:'g5',label:'Advertising workspace & attribution models',tag:'Study',cb:'cb-cy',tc:'tcy'},{id:'g6',label:'Build a demo account report & export data',tag:'Practice',cb:'cb-li',tc:'tli'},{id:'g7',label:'Take GA4 Certification exam on Skillshop (free)',tag:'Exam',cb:'cb-pk',tc:'tpk'}];
+const EXCEL=[{id:'e1',label:'Absolute vs relative references + named ranges',tag:'Study',cb:'cb-am',tc:'tam'},{id:'e2',label:'VLOOKUP, XLOOKUP — with pharma sales dataset',tag:'Practice',cb:'cb-li',tc:'tli'},{id:'e3',label:'COUNTIF, SUMIF, AVERAGEIF for data analysis',tag:'Practice',cb:'cb-li',tc:'tli'},{id:'e4',label:'Pivot tables: supply chain cost summary',tag:'Practice',cb:'cb-li',tc:'tli'},{id:'e5',label:'Pivot charts: visualise procurement data',tag:'Practice',cb:'cb-li',tc:'tli'},{id:'e6',label:'INDEX + MATCH (better than VLOOKUP)',tag:'Study',cb:'cb-am',tc:'tam'},{id:'e7',label:'Conditional formatting for dashboards',tag:'Practice',cb:'cb-li',tc:'tli'},{id:'e8',label:'Final: Apex Hospitals supply chain dashboard',tag:'Project',cb:'cb-or',tc:'tor'}];
+const RESUME=[{id:'r1',label:'Add metrics to Apex Hospitals bullets (efficiency %, order count)',dl:'July',cb:'cb-am',tc:'tam'},{id:'r2',label:'Add Google PM Certificate once completed',dl:'Aug',cb:'cb-cy',tc:'tcy'},{id:'r3',label:'Add GA4 Certification once passed',dl:'July',cb:'cb-am',tc:'tam'},{id:'r4',label:'Add Excel intermediate to Technical Skills',dl:'July',cb:'cb-am',tc:'tam'},{id:'r5',label:'Update Sarthie — add beta stage + traction',dl:'Aug',cb:'cb-cy',tc:'tcy'},{id:'r6',label:'LinkedIn: update headline → MBA @ IIT Jodhpur | Healthcare BD & PM',dl:'July',cb:'cb-am',tc:'tam'},{id:'r7',label:'LinkedIn: write 3-line About section',dl:'July',cb:'cb-am',tc:'tam'},{id:'r8',label:'LinkedIn: add all certifications under Licenses',dl:'Aug',cb:'cb-cy',tc:'tcy'},{id:'r9',label:'LinkedIn: turn on Open to Work (recruiters only)',dl:'Aug',cb:'cb-cy',tc:'tcy'},{id:'r10',label:'LinkedIn: post 2 healthcare/pharma insights',dl:'Sept',cb:'cb-pk',tc:'tpk'},{id:'r11',label:'Register on ZS, Indegene, Dr Reddys campus portals',dl:'Aug',cb:'cb-cy',tc:'tcy'},{id:'r12',label:'FREEZE resume — no more edits after this date',dl:'Sept 30',cb:'cb-pk',tc:'tpk'}];
+const WEEKS=[{w:'May 22–28',ph:'Phase 1',c:'var(--amber2)',f:'Finish PM C1 + start C2',its:['Tonight: finish PM Course 1 (27% remaining)','May 23: Start Course 2 — goals, deliverables, scope','May 24–28: 90 min/day 7–8:30pm · OKR frameworks','Weekend: attempt Course 2 quizzes']},{w:'May 29–Jun 4',ph:'Phase 1',c:'var(--amber2)',f:'Complete PM Course 2',its:['Build Apex Hospitals project charter as assignment','Stakeholder analysis + RACI chart module','Submit peer-reviewed assignment before deadline','Course 2 complete ✓']},{w:'Jun 5–11',ph:'Phase 1',c:'var(--amber2)',f:'PM Course 3 — Planning Week 1',its:['WBS + project plan components','Time estimates, milestones — use Apex Agra as example','Complete 2 quizzes this week','Document one measurable outcome at Apex daily']},{w:'Jun 12–18',ph:'Phase 1',c:'var(--amber2)',f:'PM Course 3 — Planning Week 2',its:['Budgeting + risk management + risk registers','Communication plan module','Peer-reviewed assignment — use real scenarios','Course 3 ✓ · 3/6 done, ahead of July 4 target!']},{w:'Jun 19–Jul 4',ph:'Phase 1',c:'var(--amber2)',f:'Buffer + internship wrap-up',its:['Start Course 4 if ahead — buffer if behind','Get strong LOR or PPO from Apex supervisor','Document all quantifiable outcomes for resume','July 4: celebrate 3 courses + internship done 🎉']},{w:'Jul 5–18',ph:'Phase 2',c:'var(--cyan2)',f:'PM Courses 4 + 5 intensive',its:['3–4 hrs/day — internship over, full focus','Course 4 (21 hrs) done in 6 days at 3.5 hrs/day','Course 5 (24 hrs) done in 7 days at 3.5 hrs/day','No other skills this week — cert first']},{w:'Jul 19–30',ph:'Phase 2',c:'var(--cyan2)',f:'GA4 cert + Excel',its:['Jul 19–24: GA4 Skillshop (6 hrs) → exam Jul 25','Jul 25–30: Excel intermediate (10 hrs)','PM Course 6 Capstone if not done — run parallel','All 3 skills certified by Jul 30']},{w:'Jul 31–Aug 10',ph:'Phase 2',c:'var(--cyan2)',f:'PM Capstone + profile update',its:['Complete PM Capstone → full certificate ✓','Update resume with all new certs','Update LinkedIn — headline, About, Open to Work','Register on ZS, Indegene, Dr Reddys portals']},{w:'Aug 11–31',ph:'Phase 3',c:'var(--pink2)',f:'College starts + case prep',its:['2nd year starts — attend all classes, build CGPA','1 hr/day academics + 30 min case prep (PrepLounge)','Apply to 3 companies/week on iimjobs/Naukri','Watch for Dr Reddys ASPIRE challenge']},{w:'Sep 1–30',ph:'Phase 3',c:'var(--pink2)',f:'Minor exams + placement prep',its:['Minor exams — 1.5 hrs/day academics','Case interview: 1 case every 2 days (15 total target)','Participate in ASPIRE + campus case competitions','FREEZE resume by Sep 30 — no more edits']}];
+const MOTIS=[{e:'🎯',t:'<strong>Your combination is rare.</strong> B.Pharmacy + MBA + IIT + real supply chain internship. Most candidates have one of these. You have all four.'},{e:'📈',t:'<strong>Pharma MBA grads earn 20–30% more</strong> than general MBA candidates at pharma firms. Your domain knowledge is money on the table.'},{e:'🔥',t:'<strong>ZS Associates, Indegene, Dr Reddys</strong> specifically recruit pharmacist-turned-MBAs. You are their exact target profile.'},{e:'💡',t:'<strong>The Google PM cert</strong> puts you ahead of 90% of batchmates. Most skip certs. You\'re doing the work they won\'t.'},{e:'🏆',t:'You said one of the top placements. That starts with <strong>what you do between now and October.</strong> Building it — every single day.'}];
+const COS=[{n:'ZS Associates',r:'Business Analyst',u:'https://jobs.zs.com',d:'Oct 2026',c:'cy'},{n:"Dr Reddy's YLP",r:'Management Trainee',u:'https://careers.drreddys.com/early-careers',d:'Sept 2026',c:'am'},{n:'Indegene',r:'Pharma Commercialization',u:'https://www.indegene.com/careers',d:'Nov 2026',c:'vi'},{n:'Sun Pharma',r:'BD / Marketing Manager',u:'https://jobs.sunpharma.com/en',d:'Oct 2026',c:'pk'},{n:'Cipla',r:'Product Manager',u:'https://www.cipla.com/careers',d:'Oct 2026',c:'pk'},{n:'Axtria',r:'Business Analyst',u:'https://www.axtria.com/axtria-careers/',d:'Nov 2026',c:'vi'},{n:'EY / Deloitte / PwC',r:'Healthcare Consultant',u:'https://careers.ey.com/ey/jobs',d:'Oct–Dec 2026',c:'cy'},{n:'J&J IRDP',r:'Global Dev Program — Apply NOW',u:'https://www.careers.jnj.com',d:'Rolling',c:'li'},{n:'Abbott India',r:'Therapy / BD Manager',u:'https://www.abbott.com/careers.html',d:'Oct 2026',c:'am'},{n:'Practo / HealthTech',r:'Growth / BD Associate',u:'https://www.practo.com/company/careers',d:'Year-round',c:'li'}];
+/* HELPERS */
+function dTo(d){const n=new Date();n.setHours(0,0,0,0);return Math.max(0,Math.ceil((new Date(d)-n)/86400000));}
+function pmP(){return Math.round(Object.values(ST.pmProg).reduce((a,b)=>a+b,0)/(6*100)*100);}
+function ga4P(){return Math.round(GA4.filter(t=>ST.ga4[t.id]).length/GA4.length*100);}
+function exP(){return Math.round(EXCEL.filter(t=>ST.excel[t.id]).length/EXCEL.length*100);}
+function resP(){return Math.round(RESUME.filter(r=>ST.resume[r.id]).length/RESUME.length*100);}
+function apCt(){return ST.apps.filter(a=>a.status==='applied'||a.status==='done').length;}
+function ovP(){return Math.round((pmP()+ga4P()+exP()+resP())/4);}
+function dySince(){return Math.max(1,Math.ceil((new Date()-new Date(ST.startDate||TODAY))/86400000)+1);}
+function dayL(){const n=new Date();return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][n.getDay()]+', '+n.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][n.getMonth()]+' '+n.getFullYear();}
+function appDot(s){return s==='todo'?'#3a3360':s==='applied'?'var(--cyan)':s==='watch'?'var(--amber)':'var(--lime)';}
+function tagC(t){return t==='Study'?'tcy':t==='Practice'?'tli':t==='Exam'?'tpk':t==='Project'?'tam':'tgr';}
+function ring(pct){const r=30,c=2*Math.PI*r,d=c*(pct/100);return `<svg width="66" height="66" viewBox="0 0 66 66"><circle cx="33" cy="33" r="${r}" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="5"/><circle cx="33" cy="33" r="${r}" fill="none" stroke="url(#rg${pct})" stroke-width="5" stroke-dasharray="${d.toFixed(1)} ${c.toFixed(1)}" stroke-linecap="round" transform="rotate(-90 33 33)"/><defs><linearGradient id="rg${pct}" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--pink)"/><stop offset="100%" stop-color="var(--amber)"/></linearGradient></defs></svg>`;}
+function dTasks(){const n=new Date(),dd=n.toISOString().slice(0,10),j4=new Date('2026-07-04'),a11=new Date('2026-08-11'),s1=new Date('2026-09-01');
+if(n<=j4)return[{id:'d_pm_'+dd,t:'7–8:30pm: 90 min Google PM Cert on Coursera',tag:'Study',cb:'cb-vi',tc:'tvi'},{id:'d_ap_'+dd,t:'Internship: document one measurable outcome today',tag:'Work',cb:'cb-li',tc:'tli'},{id:'d_li_'+dd,t:'10 min: engage with 2 pharma posts on LinkedIn',tag:'Network',cb:'cb-cy',tc:'tcy'}];
+if(n<=a11)return[{id:'d_st_'+dd,t:'3–4 hrs study: PM cert / GA4 / Excel',tag:'Study',cb:'cb-vi',tc:'tvi'},{id:'d_re_'+dd,t:'Update one resume or LinkedIn item today',tag:'Profile',cb:'cb-pk',tc:'tpk'},{id:'d_ap_'+dd,t:'Research or apply to 1 company today',tag:'Apply',cb:'cb-li',tc:'tli'},{id:'d_li_'+dd,t:'Post or engage on LinkedIn today',tag:'Network',cb:'cb-cy',tc:'tcy'}];
+if(n<=s1)return[{id:'d_cl_'+dd,t:'Attend all classes + review notes this evening',tag:'College',cb:'cb-li',tc:'tli'},{id:'d_cs_'+dd,t:'30 min: solve one case interview on PrepLounge',tag:'Prep',cb:'cb-cy',tc:'tcy'},{id:'d_ap_'+dd,t:'Apply to 1 company this week (3 total minimum)',tag:'Apply',cb:'cb-am',tc:'tam'}];
+return[{id:'d_ppt_'+dd,t:'Attend Pre-Placement Talk if scheduled today',tag:'PPT',cb:'cb-pk',tc:'tpk'},{id:'d_cs_'+dd,t:'30 min case prep + HR question practice',tag:'Prep',cb:'cb-cy',tc:'tcy'},{id:'d_pf_'+dd,t:'Check Dr Reddys ASPIRE + Pfizer Futures portal',tag:'Apply',cb:'cb-am',tc:'tam'}];}
+function bbar(title){return `<div class="bbar"><button class="bbtn" onclick="go('home')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--pink2)" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> Home</button><div class="btitle">${title}</div></div>`;}
+/* NAV */
+let CUR='home';
+function go(p){document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));const b=document.getElementById('nb-'+p);if(b)b.classList.add('on');CUR=p;render();}
+function render(){const scr=document.getElementById('scr');if(!scr)return;const pages={home:pH,plan:pPl,learn:pL,career:pC,daily:pD};scr.innerHTML=(pages[CUR]||pH)();scr.scrollTop=0;}
+/* PAGE: HOME */
+function pH(){const dOct=dTo('2026-10-01'),pct=Math.round(Math.max(0,Math.min(100,(1-dOct/133)*100))),m=MOTIS[new Date().getDate()%MOTIS.length],tasks=dTasks(),done=tasks.filter(t=>ST.chk[t.id]).length,lp=Math.round((pmP()+ga4P()+exP())/3);
+return `<div class="pg">
+<div class="hero"><div class="hbadge"><div class="hdot"></div> IIT Jodhpur · MBA 2027 · Oct Placements</div><div class="hname">Hey, <span class="hgrad">Sharath</span> 👋</div><div class="hsub">${dayL()} · ${dOct} days to placement season</div></div>
+<div class="rrow"><div class="rwrap">${ring(pct)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="rnum">${dOct}</div><div class="rlbl">days</div></div></div><div class="rinfo"><h3>Oct 1, 2026</h3><p>Placement season opens</p><p style="color:var(--amber2);font-size:10px;margin-top:3px;font-family:var(--mono)">${pct}% of prep window used</p></div></div>
+<div class="spills"><div class="sp pk"><div class="sv">${ST.streak}</div><div class="sl">Streak 🔥</div></div><div class="sp cy"><div class="sv">${dySince()}</div><div class="sl">Days active</div></div><div class="sp li"><div class="sv">${ovP()}%</div><div class="sl">Overall</div></div><div class="sp am"><div class="sv">${done}/${tasks.length}</div><div class="sl">Today</div></div></div>
+<div class="toc">
+<div class="tc pk" onclick="go('plan')"><span class="tce">🗺</span><div class="tct">Overview</div><div class="tcs">Roadmap & phases</div><div class="tcbar"><div class="tcf" style="width:${pmP()}%"></div></div><div class="tcpct">${pmP()}% PM cert</div></div>
+<div class="tc cy" onclick="go('learn')"><span class="tce">📚</span><div class="tct">Learning</div><div class="tcs">PM · GA4 · Excel</div><div class="tcbar"><div class="tcf" style="width:${lp}%;background:linear-gradient(90deg,var(--cyan),var(--cyan2))"></div></div><div class="tcpct">${lp}% avg</div></div>
+<div class="tc vi" onclick="go('career')"><span class="tce">💼</span><div class="tct">Career</div><div class="tcs">Apps · Resume · LinkedIn</div><div class="tcbar"><div class="tcf" style="width:${resP()}%;background:linear-gradient(90deg,var(--violet),var(--violet2))"></div></div><div class="tcpct">${resP()}% profile</div></div>
+<div class="tc li" onclick="go('daily')"><span class="tce">📅</span><div class="tct">Daily</div><div class="tcs">Tasks & schedule</div><div class="tcbar"><div class="tcf" style="width:${Math.round(done/tasks.length*100)}%;background:linear-gradient(90deg,var(--lime),var(--lime2))"></div></div><div class="tcpct">${done}/${tasks.length} done today</div></div>
+</div>
+<div class="moti"><div class="moti-e">${m.e}</div><div class="moti-t">${m.t}</div></div>
+<div class="sl">Today's tasks</div>
+<div class="card"><ul class="cl">${tasks.map(t=>`<li class="cli${ST.chk[t.id]?' dn':''}" onclick="tick('chk','${t.id}',this)"><div class="cb ${t.cb}"></div><span class="clt">${t.t}</span><span class="tag ${t.tc}">${t.tag}</span></li>`).join('')}</ul></div>
+<div class="gap"></div></div>`;}
+/* PAGE: PLAN */
+function pPl(){const dOct=dTo('2026-10-01');
+return `<div class="pg">
+${bbar('Overview')}
+<div class="stats">
+<div class="sb pk"><div class="sb-l">PM Certificate</div><div class="sb-v">${pmP()}%</div><div class="sb-s">${Object.values(ST.pmDone).filter(Boolean).length}/6 courses done</div></div>
+<div class="sb am"><div class="sb-l">Days to Oct 1</div><div class="sb-v">${dOct}</div><div class="sb-s">placement season</div></div>
+<div class="sb cy"><div class="sb-l">GA4 Cert</div><div class="sb-v">${ga4P()}%</div><div class="sb-s">${GA4.filter(t=>ST.ga4[t.id]).length}/${GA4.length} tasks</div></div>
+<div class="sb li"><div class="sb-l">Applied</div><div class="sb-v">${apCt()}</div><div class="sb-s">companies tracked</div></div>
+</div>
+<div class="sl">Skill readiness — Oct 2026</div>
+<div class="sk-rows">
+${[['PM Certificate',pmP(),'pb-pk','Aug 10'],['Google GA4',ga4P(),'pb-cy','Jul 25'],['Excel Skills',exP(),'pb-am','Jul 30'],['Resume/LinkedIn',resP(),'pb-vi','Sep 30']].map(([n,p,c,d])=>`<div class="sk-row"><div class="sk-n">${n}</div><div class="sk-b"><div class="pb-w" style="margin:0"><div class="pb ${c}" style="width:${p}%"></div></div></div><div class="sk-d">${d}</div></div>`).join('')}
+</div>
+<div class="sl" style="margin-top:4px">4 phases to placement</div>
+<div class="phase am"><div class="phase-hd"><div class="phase-nm" style="color:var(--amber2)">⚡ Phase 1 — Internship + Cert Kickoff</div><div class="phase-dt">Now → Jul 4</div></div><ul class="phase-li" style="color:var(--amber)"><li>Finish Google PM Course 1 tonight (27% remaining)</li><li>Complete PM Courses 2 + 3 by Jun 18</li><li>90 min study block every 7–8:30pm at Apex</li><li>Get quantifiable outcomes + strong LOR/PPO</li></ul></div>
+<div class="phase cy"><div class="phase-hd"><div class="phase-nm" style="color:var(--cyan2)">🚀 Phase 2 — Full Sprint (3–4 hrs/day)</div><div class="phase-dt">Jul 5 → Aug 10</div></div><ul class="phase-li" style="color:var(--cyan)"><li>PM Courses 4, 5, 6 + full certificate by Aug 10</li><li>GA4 Skillshop certification by Jul 25</li><li>Excel intermediate skills by Jul 30</li><li>Full resume + LinkedIn update complete</li></ul></div>
+<div class="phase pk"><div class="phase-hd"><div class="phase-nm" style="color:var(--pink2)">📚 Phase 3 — College + Case Prep</div><div class="phase-dt">Aug 11 → Sep 30</div></div><ul class="phase-li" style="color:var(--pink)"><li>2nd year starts — attend all classes, build CGPA</li><li>Minor exams (Sept) — 1.5 hrs/day academics</li><li>1 case interview/day from PrepLounge (30 min)</li><li>3 company applications per week minimum</li></ul></div>
+<div class="phase li"><div class="phase-hd"><div class="phase-nm" style="color:var(--lime2)">🏆 Phase 4 — Placement Season</div><div class="phase-dt">Oct 1 → Dec 2026</div></div><ul class="phase-li" style="color:var(--lime)"><li>Attend ALL Pre-Placement Talks on campus</li><li>Day 1: ZS Associates, EY, Deloitte, Dr Reddys YLP</li><li>Day 2: Indegene, Axtria, Sun Pharma, Cipla, Abbott</li><li>Goal: offer above ₹13 LPA by November 2026</li></ul></div>
+<div class="sl" style="margin-top:4px">Weekly targets — tap to expand</div>
+${WEEKS.map((w,i)=>`<div class="wk"><div class="wk-hd" id="wh${i}" onclick="twk(${i})"><div style="flex:1;min-width:0"><div class="wk-tt" style="color:${w.c}">${w.w} · ${w.ph}</div><div class="wk-fs">${w.f}</div></div><svg class="wk-ar" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="wk-bd" id="wb${i}"><ul style="padding-top:6px">${w.its.map(it=>`<li>${it}</li>`).join('')}</ul></div></div>`).join('')}
+<div class="gap"></div></div>`;}
+/* PAGE: LEARN */
+function pL(){const colMap={pc1:'pb-pk',pc2:'pb-vi',pc3:'pb-cy',pc4:'pb-am',pc5:'pb-li',pc6:'pb-or'};
+return `<div class="pg">
+${bbar('Learning')}
+<div class="sl">Google PM Certificate — ${pmP()}% · ${Object.values(ST.pmDone).filter(Boolean).length}/6 courses</div>
+<div style="margin:0 16px 14px"><div class="pb-w" style="height:7px;margin:0 0 5px"><div class="pb pb-pk" style="width:${pmP()}%;height:7px"></div></div><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted)"><span>Overall completion</span><span style="font-family:var(--mono);color:var(--pink2)">${pmP()}%</span></div></div>
+${PM.map(c=>{const p=ST.pmProg[c.id]||0,dn=ST.pmDone[c.id];
+return `<div class="pmc ${c.cc}${dn?' dn':''}">
+<div class="pm-hd"><div class="pm-tt">${c.title}</div><div class="pm-mt"><span class="badge tgr" style="font-family:var(--mono)">${c.hrs}h</span>${dn?'<span class="badge tli">✓ Done</span>':`<span class="badge tam">${c.dl}</span>`}</div></div>
+<div class="pm-de">${c.desc}</div>
+<div class="pm-pr"><div class="pb-w" style="flex:1;margin:0"><div class="pb ${colMap[c.cc]}" style="width:${p}%"></div></div><span class="pm-pc" id="ppc-${c.id}">${p}%</span></div>
+<input type="range" min="0" max="100" value="${p}" step="5" style="margin-bottom:9px" oninput="uPM('${c.id}',this.value)">
+<div class="pm-to">${c.topics.map(t=>`<span class="badge tgr">${t}</span>`).join('')}</div>
+<div class="pm-bn"><a href="https://www.coursera.org/professional-certificates/google-project-management" target="_blank" class="lbtn pk">↗ Coursera</a><button class="lbtn${dn?' cy':' pk'}" onclick="dPM('${c.id}')">${dn?'↩ Undo':'Mark done ✓'}</button></div>
+</div>`;}).join('')}
+<div class="sl" style="margin-top:4px">Google GA4 Certification — ${ga4P()}% · Jul 25</div>
+<div class="card" style="border-color:rgba(0,212,255,0.2);background:linear-gradient(135deg,rgba(0,212,255,0.05),var(--bg2))">
+<div style="font-family:var(--disp);font-size:13px;font-weight:700;color:var(--cyan2);margin-bottom:3px">Google Analytics 4</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:9px">~6 hrs · Free exam on Skillshop · Strong resume keyword</div>
+<div class="pb-w"><div class="pb pb-cy" style="width:${ga4P()}%"></div></div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:10px">${GA4.filter(t=>ST.ga4[t.id]).length}/${GA4.length} done</div>
+<ul class="cl">${GA4.map(t=>`<li class="cli${ST.ga4[t.id]?' dn':''}" onclick="tick('ga4','${t.id}',this)"><div class="cb ${t.cb}"></div><span class="clt">${t.label}</span><span class="tag ${t.tc}">${t.tag}</span></li>`).join('')}</ul>
+<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px"><a href="https://skillshop.google.com/product/ga4-certification" target="_blank" class="lbtn li">↗ Take exam (free)</a><a href="https://analytics.google.com/analytics/academy/" target="_blank" class="lbtn cy">↗ GA4 Academy</a></div>
+</div>
+<div class="sl" style="margin-top:4px">Excel Intermediate — ${exP()}% · Jul 30</div>
+<div class="card" style="border-color:rgba(255,185,48,0.2);background:linear-gradient(135deg,rgba(255,185,48,0.05),var(--bg2))">
+<div style="font-family:var(--disp);font-size:13px;font-weight:700;color:var(--amber2);margin-bottom:3px">Microsoft Excel — Intermediate</div>
+<div style="font-size:11px;color:var(--muted);margin-bottom:9px">~10 hrs · Free resources · Remove "Beginner" from resume</div>
+<div class="pb-w"><div class="pb pb-am" style="width:${exP()}%"></div></div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:10px">${EXCEL.filter(t=>ST.excel[t.id]).length}/${EXCEL.length} done</div>
+<ul class="cl">${EXCEL.map(t=>`<li class="cli${ST.excel[t.id]?' dn':''}" onclick="tick('excel','${t.id}',this)"><div class="cb ${t.cb}"></div><span class="clt">${t.label}</span><span class="tag ${t.tc}">${t.tag}</span></li>`).join('')}</ul>
+<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px"><a href="https://support.microsoft.com/en-us/office/excel-video-training-9bc05390-e94c-46af-a5b3-d7c22f6990bb" target="_blank" class="lbtn am">↗ Microsoft training</a><a href="https://www.kaggle.com/learn" target="_blank" class="lbtn">↗ Kaggle (free)</a></div>
+</div>
+<div class="gap"></div></div>`;}
+/* PAGE: CAREER */
+function pC(){const rows=ST.apps.length===0?`<div style="text-align:center;padding:24px;color:var(--muted);font-size:12px">No applications yet.<br>Add your first one above ↑</div>`:ST.apps.map(a=>`<div class="ali"><div class="adot" style="background:${appDot(a.status)};box-shadow:0 0 7px ${appDot(a.status)}66"></div><div class="ainf"><div class="aco">${a.company}</div><div class="ar">${a.role||'—'} · ${a.date}</div></div><select class="asel" onchange="uApp(${a.id},this.value)"><option value="todo" ${a.status==='todo'?'selected':''}>To Apply</option><option value="applied" ${a.status==='applied'?'selected':''}>Applied ✓</option><option value="watch" ${a.status==='watch'?'selected':''}>Watching</option><option value="done" ${a.status==='done'?'selected':''}>Offer 🎉</option></select><button class="adel" onclick="dApp(${a.id})">×</button></div>`).join('');
+return `<div class="pg">
+${bbar('Career')}
+<div class="stats">
+<div class="sb cy"><div class="sb-l">Companies applied</div><div class="sb-v">${apCt()}</div><div class="sb-s">of ${ST.apps.length} tracked</div></div>
+<div class="sb vi"><div class="sb-l">Profile complete</div><div class="sb-v">${resP()}%</div><div class="sb-s">${RESUME.filter(r=>ST.resume[r.id]).length}/12 items</div></div>
+</div>
+<div class="sl">Track applications</div>
+<div class="aform">
+<input type="text" id="ic" placeholder="Company name (e.g. ZS Associates)">
+<input type="text" id="ir" placeholder="Role (e.g. Business Analyst)">
+<select id="is"><option value="todo">To Apply</option><option value="applied">Applied ✓</option><option value="watch">Watching</option><option value="done">Offer 🎉</option></select>
+<button class="btn-g" onclick="aApp()">+ Add Application</button>
+</div>
+<div class="card">${rows}</div>
+<div class="sl" style="margin-top:4px">Top target companies</div>
+<div class="card">${COS.map(c=>`<div class="crow"><div><div class="cn">${c.n}</div><div class="cr">${c.r}</div></div><div class="crt"><span class="badge t${c.c}">${c.d}</span><a href="${c.u}" target="_blank" class="lbtn" style="padding:4px 9px;font-size:10px">↗ Apply</a></div></div>`).join('')}</div>
+<div class="sl" style="margin-top:4px">Resume + LinkedIn — ${resP()}%</div>
+<div class="card" style="border-color:rgba(157,79,255,0.2);background:linear-gradient(135deg,rgba(157,79,255,0.05),var(--bg2))">
+<div class="pb-w"><div class="pb pb-vi" style="width:${resP()}%"></div></div>
+<div style="font-size:10px;color:var(--muted);margin-bottom:10px">${RESUME.filter(r=>ST.resume[r.id]).length}/${RESUME.length} complete · Freeze Sept 30, 2026</div>
+<ul class="cl">${RESUME.map(r=>`<li class="cli${ST.resume[r.id]?' dn':''}" onclick="tick('resume','${r.id}',this)"><div class="cb ${r.cb}"></div><span class="clt">${r.label}</span><span class="tag ${r.tc}">${r.dl}</span></li>`).join('')}</ul>
+</div>
+<div class="gap"></div></div>`;}
+/* PAGE: DAILY */
+function pD(){const tasks=dTasks(),done=tasks.filter(t=>ST.chk[t.id]).length;
+return `<div class="pg">
+${bbar('Daily')}
+<div style="padding:0 16px 14px"><div style="font-family:var(--mono);font-size:10px;color:var(--muted)">${dayL()}</div><div style="font-family:var(--disp);font-size:20px;font-weight:800;margin-top:4px">Your <span style="color:var(--amber2)">day</span>, planned.</div></div>
+<div class="sl">Schedule</div>
+<div class="card" style="border-color:rgba(255,79,163,0.14);background:linear-gradient(135deg,rgba(255,79,163,0.04),var(--bg2));margin-bottom:14px">
+<div class="sr"><div class="st">6 am</div><div class="ss pk"><div class="stt">⏰ Open this app</div><div class="stsb">Check today's tasks + job alerts + motivation</div></div></div>
+<div class="sr"><div class="st">7–9 am</div><div class="ss"><div class="stt">Get ready + breakfast</div><div class="stsb">Listen to a PM podcast — 15 min passive learning</div></div></div>
+<div class="sr"><div class="st">10–6 pm</div><div class="ss li"><div class="stt">🏥 Apex Hospitals internship</div><div class="stsb">Document one measurable outcome today. Every metric = a resume bullet.</div></div></div>
+<div class="sr"><div class="st">7–8:30</div><div class="ss vi"><div class="stt">📚 Study block — Google PM Cert</div><div class="stsb">90 min focused. No phone. Most important part of your day.</div></div></div>
+<div class="sr"><div class="st">8:30–10</div><div class="ss cy"><div class="stt">Dinner + LinkedIn</div><div class="stsb">10 min: engage with pharma/healthcare posts on LinkedIn</div></div></div>
+<div class="sr"><div class="st">10 pm</div><div class="ss"><div class="stt">🌙 Sleep</div><div class="stsb">Consistency beats intensity. 8 hrs = better focus tomorrow.</div></div></div>
+</div>
+<div class="sl">Today's checklist (${done}/${tasks.length} done)</div>
+<div class="card"><ul class="cl">${tasks.map(t=>`<li class="cli${ST.chk[t.id]?' dn':''}" onclick="tick('chk','${t.id}',this)"><div class="cb ${t.cb}"></div><span class="clt">${t.t}</span><span class="tag ${t.tc}">${t.tag}</span></li>`).join('')}</ul></div>
+<div class="sl" style="margin-top:4px">Study block guide (7–8:30pm)</div>
+<div class="card" style="border-color:rgba(157,79,255,0.2);background:linear-gradient(135deg,rgba(157,79,255,0.05),var(--bg2));margin-bottom:14px">
+<div style="display:grid;grid-template-columns:60px 1fr;gap:9px 11px;font-size:12px">
+<div style="color:var(--violet2);font-family:var(--mono);font-size:10px;padding-top:1px">7:00–7:30</div><div>Watch 2–3 Coursera videos — no skipping, quizzes test exactly these</div>
+<div style="color:var(--violet2);font-family:var(--mono);font-size:10px;padding-top:1px">7:30–8:00</div><div>Read notes + fill template (charter / RACI / risk register)</div>
+<div style="color:var(--violet2);font-family:var(--mono);font-size:10px;padding-top:1px">8:00–8:30</div><div>Attempt weekly quiz — Coursera repeats same questions on retake</div>
+</div>
+<div style="margin-top:11px"><a href="https://www.coursera.org/professional-certificates/google-project-management" target="_blank" class="lbtn pk">↗ Open Coursera now</a></div>
+</div>
+<div class="sl">Job search — check every morning</div>
+<div class="card">
+${[{n:'LinkedIn Jobs',t:'Saved search: MBA pharma healthcare India · daily alert',u:'https://www.linkedin.com/jobs/search/?keywords=MBA+pharma+healthcare&location=India',c:'cy'},{n:'iimjobs.com',t:'Best MBA job board — healthcare/pharma filter',u:'https://www.iimjobs.com/jobs/healthcare-pharma',c:'vi'},{n:'Naukri — MBA Pharma',t:'Filter: MBA + Pharma + 0–2 years experience',u:'https://www.naukri.com/mba-pharma-jobs?experience=0',c:'pk'},{n:'Instahyre',t:'HealthTech startup roles — PM, BD, Growth',u:'https://www.instahyre.com',c:'li'}].map(j=>`<div class="jlr"><div style="flex:1"><div class="jln">${j.n}</div><div class="jlt">${j.t}</div></div><a href="${j.u}" target="_blank" class="lbtn ${j.c}" style="padding:5px 10px;flex-shrink:0">↗</a></div>`).join('')}
+<div style="padding-top:9px;font-size:10px;color:var(--muted)">Apply within 24 hrs of posting — early applicants get 3× more callbacks</div>
+</div>
+<div class="gap"></div></div>`;}
+/* INTERACTIONS */
+function tick(k,id,el){ST[k][id]=!ST[k][id];el.classList.toggle('dn',ST[k][id]);saveAll();}
+function uPM(id,val){ST.pmProg[id]=parseInt(val);const el=document.getElementById('ppc-'+id);if(el)el.textContent=val+'%';saveAll();}
+function dPM(id){ST.pmDone[id]=!ST.pmDone[id];if(ST.pmDone[id])ST.pmProg[id]=100;saveAll();render();}
+function twk(i){const h=document.getElementById('wh'+i),b=document.getElementById('wb'+i);if(!h||!b)return;b.classList.toggle('op');h.classList.toggle('op');}
+function aApp(){const ic=document.getElementById('ic'),ir=document.getElementById('ir'),is=document.getElementById('is');if(!ic||!ic.value.trim())return;const n=new Date();ST.apps.push({id:Date.now(),company:ic.value.trim(),role:ir?ir.value.trim():'',status:is?is.value:'todo',date:n.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][n.getMonth()]});saveAll();render();}
+function uApp(id,val){const a=ST.apps.find(x=>x.id===id);if(a){a.status=val;saveAll();}}
+function dApp(id){ST.apps=ST.apps.filter(x=>x.id!==id);saveAll();render();}
+render();
+</script>
